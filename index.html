@@ -7,79 +7,112 @@
 <style>
 *{box-sizing:border-box;font-family:sans-serif;margin:0;padding:0}
 body{background:linear-gradient(180deg,#a5b4fc,#c084fc,#f9a8d4);min-height:100vh;color:white;text-align:center;padding:24px 16px 40px;position:relative;overflow-x:hidden}
-.bubble{position:fixed;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.6);animation:float 6s ease-in-out infinite;z-index:0}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-25px)}}
-.card{position:relative;z-index:1;max-width:420px;margin:0 auto}
-.avatar-wrap{position:relative;width:120px;height:120px;margin:0 auto}
-.avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid white;box-shadow:0 10px 25px rgba(0,0,0,.25);background:#fff;cursor:pointer}
-.edit-badge{position:absolute;bottom:5px;right:5px;background:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 3px 10px rgba(0,0,0,.3);cursor:pointer}
+.bubble{position:fixed;bottom:-100px;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(255,255,255,.2) 50%, rgba(255,255,255,.05));border:1.5px solid rgba(255,255,255,.7);box-shadow:inset 0 0 15px rgba(255,255,255,.4), 0 0 15px rgba(255,255,255,.3);animation:naik linear infinite;z-index:0;cursor:pointer}
+.bubble::after{content:'';position:absolute;top:20%;left:20%;width:25%;height:25%;background:white;border-radius:50%;opacity:.8}
+@keyframes naik{
+0%{transform:translateY(0) translateX(0) scale(1);opacity:0}
+10%{opacity:.9}
+50%{transform:translateY(-55vh) translateX(20px) scale(1.05)}
+100%{transform:translateY(-115vh) translateX(-20px) scale(1.1);opacity:0}
+}
+@keyframes goyang{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(8px) rotate(5deg)}}
+.card{position:relative;z-index:2;max-width:420px;margin:0 auto;animation:goyang 4s ease-in-out infinite}
+.avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid white;box-shadow:0 10px 25px rgba(0,0,0,.25);background:#fff}
 h1{margin-top:12px;font-size:28px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
 .bio{margin:8px 0 20px;font-size:14px;line-height:1.5}
 .author{font-size:12px;letter-spacing:2px;opacity:.8;margin-bottom:4px}
-.btn{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.92);color:#4c1d95;padding:12px 16px;border-radius:20px;margin-bottom:12px;text-decoration:none;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.btn{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.92);color:#4c1d95;padding:12px 16px;border-radius:20px;margin-bottom:12px;text-decoration:none;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.15);transition:.2s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
 .btn:active{transform:scale(.97)}
-.btn .icon{font-size:26px;width:36px;text-align:center}
 .btn small{display:block;font-weight:normal;color:#7c3aed;font-size:12px}
 .btn div{text-align:left;flex:1}
-.mini{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #e9d5ff;cursor:pointer}
+.mini{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #e9d5ff}
+.start-btn{background:#a855f7;color:white;font-size:11px;padding:7px 14px;border-radius:20px;letter-spacing:1px;white-space:nowrap}
 .footer{margin-top:20px;font-size:12px;opacity:.8}
-.hint{font-size:11px;opacity:.8;margin-top:6px}
+.pop{animation:meletus .3s forwards !important}
+@keyframes meletus{to{transform:scale(1.8);opacity:0}}
 </style>
 </head>
 <body>
-<div class="bubble" style="width:60px;height:60px;left:10%;top:15%"></div>
-<div class="bubble" style="width:90px;height:90px;right:8%;top:25%;animation-delay:1s"></div>
-<div class="bubble" style="width:45px;height:45px;left:15%;bottom:20%;animation-delay:2s"></div>
-<div class="bubble" style="width:70px;height:70px;right:15%;bottom:10%"></div>
+<div id="bubbles"></div>
 
 <div class="card">
-<div class="avatar-wrap">
-<img id="mainAvatar" class="avatar" src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png">
-<div class="edit-badge" onclick="document.getElementById('mainInput').click()">✏️</div>
-<input type="file" id="mainInput" accept="image/*" hidden onchange="changePhoto(this,'mainAvatar','icha_main')">
-</div>
-<p class="hint">Klik foto / pensil untuk ganti foto profil</p>
-
+<img class="avatar" src="avatar.jpg" onerror="this.onerror=null;this.src='https://i.pravatar.cc/300?img=47'" alt="Avatar Icha">
 <div class="author">AUTHOR BY ICHA</div>
 <h1>🍓 strawberry 🍒</h1>
-<p class="bio">Hai! Semua karyaku ada di sini 💖<br>Tinggal klik aja, gak usah nyari-nyari lagi yaa~</p>
+<p class="bio">Hai! Semua karyaku ada di sini 💖<br>Tinggal klik aja, gak usah nyari-nyari lagi yaa~<br><span style="font-size:11px;opacity:.8">Psst, klik gelembungnya biar meletus! 🫧</span></p>
 
-<!-- 2. WATTPAD -->
-<a class="btn" href="https://www.wattpad.com/user/rotten_coler" target="_blank"><img id="img-wattpad" class="mini" src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" onclick="event.preventDefault();document.getElementById('input-wattpad').click()"><input type="file" id="input-wattpad" accept="image/*" hidden onchange="changePhoto(this,'img-wattpad','icha_wattpad')"><div>Wattpad<small>strawberry • @rotten_coler</small></div><span class="icon">📚</span></a>
+<a class="btn" href="https://www.wattpad.com/user/rotten_coler" target="_blank"><img class="mini" src="wattpad.jpg" onerror="this.style.display='none'"><div>Wattpad<small>strawberry • @rotten_coler</small></div><span class="start-btn">START</span></a>
 
-<!-- 3. TELEGRAM -->
-<a class="btn" href="https://t.me/rotten_coler" target="_blank"><img id="img-tele" class="mini" src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" onclick="event.preventDefault();document.getElementById('input-tele').click()"><input type="file" id="input-tele" accept="image/*" hidden onchange="changePhoto(this,'img-tele','icha_tele')"><div>Telegram<small>t.me/rotten_coler</small></div><span class="icon">✈️</span></a>
+<a class="btn" href="https://t.me/rotten_coler" target="_blank"><img class="mini" src="tele.jpg" onerror="this.style.display='none'"><div>Telegram<small>t.me/rotten_coler</small></div><span class="start-btn">START</span></a>
 
-<!-- 4. HI WAIFU -->
-<a class="btn" href="https://hiwaifu.com" target="_blank"><img id="img-waifu" class="mini" src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" onclick="event.preventDefault();document.getElementById('input-waifu').click()"><input type="file" id="input-waifu" accept="image/*" hidden onchange="changePhoto(this,'img-waifu','icha_waifu')"><div>Hi Waifu<small>Cherry • ID: R35DEZ</small></div><span class="icon">💖</span></a>
+<a class="btn" href="#" onclick="bukaHiWaifu(event)"><img class="mini" src="waifu.jpg" onerror="this.style.display='none'"><div>Hi Waifu<small>Cherry • ID: R35DEZ - Klik START, langsung paste di pencarian!</small></div><span class="start-btn">START</span></a>
 
-<!-- 5. TIKTOK -->
-<a class="btn" href="https://tiktok.com/@hanya_amerta_" target="_blank"><img id="img-tt" class="mini" src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" onclick="event.preventDefault();document.getElementById('input-tt').click()"><input type="file" id="input-tt" accept="image/*" hidden onchange="changePhoto(this,'img-tt','icha_tt')"><div>TikTok<small>@hanya_amerta_</small></div><span class="icon">🎵</span></a>
+<a class="btn" href="https://tiktok.com/@hanya_amerta_" target="_blank"><img class="mini" src="tt.jpg" onerror="this.style.display='none'"><div>TikTok<small>@hanya_amerta_</small></div><span class="start-btn">START</span></a>
 
-<!-- 6. INSTAGRAM -->
-<a class="btn" href="https://www.instagram.com/beban_rp_/?utm_source=qr&r=nametag" target="_blank"><img id="img-ig" class="mini" src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" onclick="event.preventDefault();document.getElementById('input-ig').click()"><input type="file" id="input-ig" accept="image/*" hidden onchange="changePhoto(this,'img-ig','icha_ig')"><div>Instagram<small>@beban_rp_</small></div><span class="icon">📸</span></a>
+<a class="btn" href="https://www.instagram.com/beban_rp_/?utm_source=qr&r=nametag" target="_blank"><img class="mini" src="ig.jpg" onerror="this.style.display='none'"><div>Instagram<small>@beban_rp_</small></div><span class="start-btn">START</span></a>
 
-<p class="footer">made with love by Icha 🫧✨<br><span style="font-size:11px">Klik foto kecil di tiap tombol untuk ganti foto per akun</span></p>
+<p class="footer">made with love by Icha 🫧✨</p>
 </div>
 
 <script>
-function changePhoto(input, imgId, saveKey){
-  const file = input.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = function(e){
-    document.getElementById(imgId).src = e.target.result;
-    try{ localStorage.setItem(saveKey, e.target.result); }catch(err){}
-  };
-  reader.readAsDataURL(file);
+function bukaHiWaifu(e){
+  e.preventDefault();
+  const text = "Cherry R35DEZ";
+  if(navigator.clipboard){ navigator.clipboard.writeText(text); }
+  alert("Udah ke-copy: Cherry R35DEZ \nTinggal paste aja di pencarian Hi Waifu!");
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  if(isIOS){
+    window.location.href = "https://apps.apple.com/app/id1638768512";
+  } else {
+    window.location.href = "intent://open#Intent;package=com.hiwaifu.app;scheme=hiwaifu;end";
+    setTimeout(function(){
+      window.location.href = "https://play.google.com/store/apps/details?id=com.hiwaifu.app";
+    }, 1500);
+  }
 }
-window.onload = function(){
-  const keys = [['mainAvatar','icha_main'],['img-wattpad','icha_wattpad'],['img-tele','icha_tele'],['img-waifu','icha_waifu'],['img-tt','icha_tt'],['img-ig','icha_ig']];
-  keys.forEach(function(k){
-    const saved = localStorage.getItem(k[1]);
-    if(saved) document.getElementById(k[0]).src = saved;
+
+// Bunyi pop pakai Web Audio, tanpa file mp3
+let audioCtx = null;
+function bunyiPop(){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(600, audioCtx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.08);
+    g.gain.setValueAtTime(0.15, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + 0.1);
+  }catch(e){}
+}
+
+function buatBubble(){
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  const size = Math.random()*70 + 20;
+  b.style.width = size+'px';
+  b.style.height = size+'px';
+  b.style.left = Math.random()*95+'vw';
+  b.style.animationDuration = (Math.random()*5 + 5)+'s';
+  b.style.animationDelay = (Math.random()*2)+'s';
+  b.onclick = function(){ bunyiPop(); b.classList.add('pop'); setTimeout(()=>b.remove(), 300); };
+  document.getElementById('bubbles').appendChild(b);
+  setTimeout(()=>{ if(b.parentNode) b.remove(); }, 12000);
+}
+setInterval(buatBubble, 600);
+for(let i=0;i<12;i++) buatBubble();
+
+document.addEventListener('mousemove', function(e){
+  const bubbles = document.querySelectorAll('.bubble');
+  bubbles.forEach((bub, idx)=>{
+    if(idx % 3 === 0){
+      bub.style.marginLeft = (e.clientX / window.innerWidth - 0.5) * 15 + 'px';
+    }
   });
-};
+});
 </script>
 </body>
 </html>
