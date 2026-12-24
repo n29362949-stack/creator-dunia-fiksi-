@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icha | Links</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif;margin:0;padding:0}
+body{background:linear-gradient(180deg,#a5b4fc,#c084fc,#f9a8d4);min-height:100vh;color:white;text-align:center;padding:24px 16px 40px;position:relative;overflow-x:hidden}
+.bubble{position:fixed;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.6);animation:float 6s ease-in-out infinite;z-index:0}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-25px)}}
+.card{position:relative;z-index:1;max-width:420px;margin:0 auto}
+.avatar-wrap{position:relative;width:120px;height:120px;margin:0 auto}
+.avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid white;box-shadow:0 10px 25px rgba(0,0,0,.25);background:#fff;cursor:pointer}
+.edit-badge{position:absolute;bottom:5px;right:5px;background:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 3px 10px rgba(0,0,0,.3);cursor:pointer}
+h1{margin-top:12px;font-size:28px;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.bio{margin:8px 0 20px;font-size:14px;line-height:1.5}
+.author{font-size:12px;letter-spacing:2px;opacity:.8;margin-bottom:4px}
+.btn{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.92);color:#4c1d95;padding:12px 16px;border-radius:20px;margin-bottom:12px;text-decoration:none;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.btn:active{transform:scale(.97)}
+.btn .icon{font-size:26px;width:36px;text-align:center}
+.btn small{display:block;font-weight:normal;color:#7c3aed;font-size:12px}
+.btn div{text-align:left;flex:1}
+.mini{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #e9d5ff;cursor:pointer}
+.footer{margin-top:20px;font-size:12px;opacity:.8}
+.hint{font-size:11px;opacity:.8;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="bubble" style="width:60px;height:60px;left:10%;top:15%"></div>
+<div class="bubble" style="width:90px;height:90px;right:8%;top:25%;animation-delay:1s"></div>
+<div class="bubble" style="width:45px;height:45px;left:15%;bottom:20%;animation-delay:2s"></div>
+<div class="bubble" style="width:70px;height:70px;right:15%;bottom:10%"></div>
+
+<div class="card">
+<div class="avatar-wrap">
+<img id="mainAvatar" class="avatar" src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png">
+<div class="edit-badge" onclick="document.getElementById('mainInput').click()">✏️</div>
+<input type="file" id="mainInput" accept="image/*" hidden onchange="changePhoto(this,'mainAvatar','icha_main')">
+</div>
+<p class="hint">Klik foto / pensil untuk ganti foto profil</p>
+
+<div class="author">AUTHOR BY ICHA</div>
+<h1>🍓 strawberry 🍒</h1>
+<p class="bio">Hai! Semua karyaku ada di sini 💖<br>Tinggal klik aja, gak usah nyari-nyari lagi yaa~</p>
+
+<!-- 2. WATTPAD -->
+<a class="btn" href="https://www.wattpad.com/user/rotten_coler" target="_blank"><img id="img-wattpad" class="mini" src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" onclick="event.preventDefault();document.getElementById('input-wattpad').click()"><input type="file" id="input-wattpad" accept="image/*" hidden onchange="changePhoto(this,'img-wattpad','icha_wattpad')"><div>Wattpad<small>strawberry • @rotten_coler</small></div><span class="icon">📚</span></a>
+
+<!-- 3. TELEGRAM -->
+<a class="btn" href="https://t.me/rotten_coler" target="_blank"><img id="img-tele" class="mini" src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" onclick="event.preventDefault();document.getElementById('input-tele').click()"><input type="file" id="input-tele" accept="image/*" hidden onchange="changePhoto(this,'img-tele','icha_tele')"><div>Telegram<small>t.me/rotten_coler</small></div><span class="icon">✈️</span></a>
+
+<!-- 4. HI WAIFU -->
+<a class="btn" href="https://hiwaifu.com" target="_blank"><img id="img-waifu" class="mini" src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" onclick="event.preventDefault();document.getElementById('input-waifu').click()"><input type="file" id="input-waifu" accept="image/*" hidden onchange="changePhoto(this,'img-waifu','icha_waifu')"><div>Hi Waifu<small>Cherry • ID: R35DEZ</small></div><span class="icon">💖</span></a>
+
+<!-- 5. TIKTOK -->
+<a class="btn" href="https://tiktok.com/@hanya_amerta_" target="_blank"><img id="img-tt" class="mini" src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" onclick="event.preventDefault();document.getElementById('input-tt').click()"><input type="file" id="input-tt" accept="image/*" hidden onchange="changePhoto(this,'img-tt','icha_tt')"><div>TikTok<small>@hanya_amerta_</small></div><span class="icon">🎵</span></a>
+
+<!-- 6. INSTAGRAM -->
+<a class="btn" href="https://www.instagram.com/beban_rp_/?utm_source=qr&r=nametag" target="_blank"><img id="img-ig" class="mini" src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" onclick="event.preventDefault();document.getElementById('input-ig').click()"><input type="file" id="input-ig" accept="image/*" hidden onchange="changePhoto(this,'img-ig','icha_ig')"><div>Instagram<small>@beban_rp_</small></div><span class="icon">📸</span></a>
+
+<p class="footer">made with love by Icha 🫧✨<br><span style="font-size:11px">Klik foto kecil di tiap tombol untuk ganti foto per akun</span></p>
+</div>
+
+<script>
+function changePhoto(input, imgId, saveKey){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    document.getElementById(imgId).src = e.target.result;
+    try{ localStorage.setItem(saveKey, e.target.result); }catch(err){}
+  };
+  reader.readAsDataURL(file);
+}
+window.onload = function(){
+  const keys = [['mainAvatar','icha_main'],['img-wattpad','icha_wattpad'],['img-tele','icha_tele'],['img-waifu','icha_waifu'],['img-tt','icha_tt'],['img-ig','icha_ig']];
+  keys.forEach(function(k){
+    const saved = localStorage.getItem(k[1]);
+    if(saved) document.getElementById(k[0]).src = saved;
+  });
+};
+</script>
+</body>
+</html>
